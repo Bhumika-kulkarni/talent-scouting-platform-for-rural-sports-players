@@ -934,9 +934,12 @@ def page_not_found(error):
 
 @app.errorhandler(500)
 def internal_server_error(error):
-    app.logger.exception("Unhandled server error: %s", error)
+    orig = getattr(error, "original_exception", error)
+    app.logger.exception("Unhandled server error: %s", orig)
+    if app.debug and orig is not error:
+        raise orig
     return (
-        render_template("error.html", error_message=str(error)),
+        render_template("error.html", error_message=f"{type(orig).__name__}: {orig}"),
         500,
     )
 

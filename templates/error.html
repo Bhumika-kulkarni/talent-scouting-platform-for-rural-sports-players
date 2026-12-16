@@ -19,7 +19,7 @@
             <p class="text-muted mb-3">
               Please check the terminal window for the full error traceback, verify your MySQL Server is running, and ensure <code>.env</code> has the correct database credentials.
             </p>
-            {% if config.get('DEBUG') and error_message %}
+            {% if error_message %}
               <div class="alert alert-danger small font-monospace">{{ error_message }}</div>
             {% endif %}
             <a href="{{ url_for('index') }}" class="btn btn-sport-green">
