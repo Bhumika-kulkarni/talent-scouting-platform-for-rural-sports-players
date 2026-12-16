@@ -322,8 +322,8 @@ def add_performance():
         errors.append("Metric title and score/value are required.")
     try:
         matches_played = int(matches_raw)
-        if matches_played < 0:
-            errors.append("Matches played cannot be negative.")
+        if matches_played < 0 or matches_played > 10000:
+            errors.append("Matches played must be between 0 and 10000.")
     except ValueError:
         matches_played = 0
         errors.append("Matches played must be a valid number.")
@@ -926,7 +926,23 @@ def logout():
     return redirect(url_for("index"))
 
 
+@app.errorhandler(404)
+def page_not_found(error):
+    flash("The requested page was not found.", "warning")
+    return redirect(url_for("index"))
+
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    app.logger.exception("Unhandled server error: %s", error)
+    return (
+        render_template("error.html", error_message=str(error)),
+        500,
+    )
+
+
 if __name__ == "__main__":
     import os
 
-    app.run(debug=os.getenv("FLASK_ENV", "development") == "development")
+    debug_mode = os.getenv("FLASK_DEBUG", "1") == "1" or os.getenv("FLASK_ENV", "development") == "development"
+    app.run(debug=debug_mode)

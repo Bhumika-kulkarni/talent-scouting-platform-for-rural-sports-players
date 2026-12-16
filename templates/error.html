@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-padding py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h1 class="h3 fw-bold mb-1">
+              <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
+              Something Went Wrong (500)
+            </h1>
+            <p class="small mb-0 text-white-50">
+              An unexpected error occurred while processing your request.
+            </p>
+          </div>
+          <div class="p-4">
+            <p class="text-muted mb-3">
+              Please check the terminal window for the full error traceback, verify your MySQL Server is running, and ensure <code>.env</code> has the correct database credentials.
+            </p>
+            {% if config.get('DEBUG') and error_message %}
+              <div class="alert alert-danger small font-monospace">{{ error_message }}</div>
+            {% endif %}
+            <a href="{{ url_for('index') }}" class="btn btn-sport-green">
+              {{ t('nav_home') if t is defined else 'Return Home' }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
