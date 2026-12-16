@@ -14,6 +14,8 @@ def get_db_connection(use_database=True):
         "cursorclass": DictCursor,
         "autocommit": False,
     }
+    if Config.MYSQL_SSL:
+        conn_params["ssl"] = {}
     if use_database:
         conn_params["database"] = Config.MYSQL_DB
     return pymysql.connect(**conn_params)

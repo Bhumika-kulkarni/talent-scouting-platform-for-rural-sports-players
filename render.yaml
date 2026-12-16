@@ -21,3 +21,5 @@ services:
         sync: false
       - key: MYSQL_DB
         value: rural_sports_db
+      - key: MYSQL_SSL
+        value: "true"
