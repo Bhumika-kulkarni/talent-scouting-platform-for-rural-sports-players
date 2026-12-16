@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Football">
+  <rect width="240" height="160" rx="16" fill="#0b2545"/>
+  <path d="M0 114 Q120 98 240 114 L240 160 L0 160 Z" fill="#15803d"/>
+  <line x1="20" y1="130" x2="220" y2="130" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Football -->
+  <circle cx="120" cy="76" r="36" fill="#ffffff"/>
+  <polygon points="120,58 134,68 129,84 111,84 106,68" fill="#0b2545"/>
+  <line x1="120" y1="58" x2="120" y2="40" stroke="#0b2545" stroke-width="2.5"/>
+  <line x1="134" y1="68" x2="152" y2="62" stroke="#0b2545" stroke-width="2.5"/>
+  <line x1="129" y1="84" x2="140" y2="104" stroke="#0b2545" stroke-width="2.5"/>
+  <line x1="111" y1="84" x2="100" y2="104" stroke="#0b2545" stroke-width="2.5"/>
+  <line x1="106" y1="68" x2="88" y2="62" stroke="#0b2545" stroke-width="2.5"/>
+  <circle cx="120" cy="76" r="36" fill="none" stroke="#22c55e" stroke-width="3"/>
+</svg>

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-padding py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h1 class="h3 fw-bold mb-1">
+              <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
+              {{ t('btn_player_login') if t is defined else 'Player Login' }}
+            </h1>
+            <p class="small mb-0 text-white-50">
+              {{ t('player_login_subtitle') if t is defined else 'Sign in to manage your sports profile, performance stats, and achievements.' }}
+            </p>
+          </div>
+
+          <div class="p-4 p-md-5">
+            <form method="POST" action="{{ url_for('player_login') }}" class="needs-validation" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">{{ t('lbl_email') if t is defined else 'Email Address' }}</label>
+                <input type="email" class="form-control" id="email" name="email" value="{{ email_value|default('') }}" required autocomplete="email">
+                <div class="invalid-feedback">Please enter your registered email.</div>
+              </div>
+
+              <div class="mb-4">
+                <label for="password" class="form-label fw-semibold">{{ t('lbl_password') if t is defined else 'Password' }}</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+                  <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-pressed="false">Show</button>
+                </div>
+                <div class="invalid-feedback">Please enter your password.</div>
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-sport-green btn-lg">
+                  {{ t('btn_login') if t is defined else 'Login' }}
+                </button>
+              </div>
+            </form>
+
+            <div class="text-center mt-4 small">
+              {{ t('new_player_prompt') if t is defined else 'New rural athlete?' }}
+              <a href="{{ url_for('player_register') }}" class="fw-bold text-success text-decoration-none">
+                {{ t('btn_player_register') if t is defined else 'Player Registration' }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="auth-card">
+          <div class="auth-card-header d-flex justify-content-between align-items-center">
+            <div>
+              <h1 class="h3 fw-bold mb-1">
+                <i class="bi bi-person-lines-fill me-2" aria-hidden="true"></i>
+                {{ t('btn_edit_profile') if t is defined else 'Edit Player Profile' }}
+              </h1>
+              <p class="small mb-0 text-white-50">
+                {{ t('profile_subtitle') if t is defined else 'Keep your sports category, village, and contact details up to date.' }}
+              </p>
+            </div>
+            <a href="{{ url_for('player_dashboard') }}" class="btn btn-sm btn-outline-light-sport">
+              {{ t('btn_back_dashboard') if t is defined else 'Back to Dashboard' }}
+            </a>
+          </div>
+
+          <div class="p-4 p-md-5">
+            <form method="POST" action="{{ url_for('player_profile') }}" class="needs-validation" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="full_name" class="form-label fw-semibold">{{ t('lbl_full_name') if t is defined else 'Full Name' }} *</label>
+                  <input type="text" class="form-control" id="full_name" name="full_name" value="{{ player.full_name }}" required minlength="2" maxlength="120">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email" class="form-label fw-semibold">{{ t('lbl_email') if t is defined else 'Email Address' }}</label>
+                  <input type="email" class="form-control bg-light" id="email" value="{{ player.email }}" readonly>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="mobile_number" class="form-label fw-semibold">{{ t('lbl_mobile') if t is defined else 'Mobile Number' }} *</label>
+                  <input type="tel" class="form-control" id="mobile_number" name="mobile_number" value="{{ player.mobile_number }}" required pattern="[0-9]{10,15}">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="age" class="form-label fw-semibold">{{ t('lbl_age') if t is defined else 'Age' }} *</label>
+                  <input type="number" class="form-control" id="age" name="age" value="{{ player.age }}" required min="8" max="60">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="gender" class="form-label fw-semibold">{{ t('lbl_gender') if t is defined else 'Gender' }} *</label>
+                  <select class="form-select" id="gender" name="gender" required>
+                    <option value="Male" {% if player.gender == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if player.gender == 'Female' %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if player.gender == 'Other' %}selected{% endif %}>Other</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="village" class="form-label fw-semibold">{{ t('lbl_village') if t is defined else 'Village' }} *</label>
+                  <input type="text" class="form-control" id="village" name="village" value="{{ player.village }}" required maxlength="120">
+                </div>
+
+                <div class="col-md-4">
+                  <label for="district" class="form-label fw-semibold">{{ t('lbl_district') if t is defined else 'District' }} *</label>
+                  <input type="text" class="form-control" id="district" name="district" value="{{ player.district }}" required maxlength="120">
+                </div>
+
+                <div class="col-md-4">
+                  <label for="sport_id" class="form-label fw-semibold">{{ t('lbl_sport') if t is defined else 'Sports Category' }} *</label>
+                  <select class="form-select" id="sport_id" name="sport_id" required>
+                    {% for sport in sports_list %}
+                      <option value="{{ sport.id }}" {% if player.sport_id == sport.id %}selected{% endif %}>{{ sport.name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="bio" class="form-label fw-semibold">{{ t('lbl_bio') if t is defined else 'Athlete Bio / Playing Position' }}</label>
+                  <textarea class="form-control" id="bio" name="bio" rows="3" maxlength="500" placeholder="Example: Right-arm fast bowler, district U-19 captain, training 2 hours daily.">{{ player.bio or '' }}</textarea>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="submit" class="btn btn-sport-green px-4">
+                  {{ t('btn_save_changes') if t is defined else 'Save Changes' }}
+                </button>
+                <a href="{{ url_for('player_dashboard') }}" class="btn btn-outline-secondary">
+                  {{ t('btn_cancel') if t is defined else 'Cancel' }}
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

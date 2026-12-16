@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-4 py-md-5">
+  <div class="container">
+    <!-- Welcome Banner -->
+    <div class="dashboard-banner mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="badge bg-success mb-2">{{ t('role_player') if t is defined else 'Athlete Dashboard' }}</span>
+        <h1 class="h2 fw-bold mb-1">
+          {{ t('welcome_user') if t is defined else 'Welcome' }}, {{ player.full_name }}!
+        </h1>
+        <p class="mb-0 text-white-50">
+          {{ player.village }}, {{ player.district }} &bull;
+          <strong class="text-white">{{ player.sport_name or 'Not Assigned' }}</strong>
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('player_profile') }}" class="btn btn-light fw-semibold">
+          <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+          {{ t('btn_edit_profile') if t is defined else 'Edit Profile' }}
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-light-sport">
+          <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>
+          {{ t('nav_logout') if t is defined else 'Logout' }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card h-100">
+          <div class="small text-muted">{{ t('lbl_sport') if t is defined else 'Sports Category' }}</div>
+          <div class="h4 fw-bold text-dark mt-1 mb-0">{{ player.sport_name or 'N/A' }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card navy-accent h-100">
+          <div class="small text-muted">{{ t('lbl_performance_records') if t is defined else 'Performance Records' }}</div>
+          <div class="h4 fw-bold text-dark mt-1 mb-0">{{ performances|length }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card h-100">
+          <div class="small text-muted">{{ t('lbl_achievements_count') if t is defined else 'Achievements' }}</div>
+          <div class="h4 fw-bold text-dark mt-1 mb-0">{{ achievements|length }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card navy-accent h-100">
+          <div class="small text-muted">{{ t('lbl_scout_interest') if t is defined else 'Coach Shortlists' }}</div>
+          <div class="h4 fw-bold text-success mt-1 mb-0">{{ shortlist_count }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Player Profile Summary -->
+      <div class="col-lg-4">
+        <div class="dashboard-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">{{ t('lbl_player_profile') if t is defined else 'Player Profile' }}</h2>
+            <a href="{{ url_for('player_profile') }}" class="btn btn-sm btn-outline-success">
+              {{ t('btn_edit') if t is defined else 'Edit' }}
+            </a>
+          </div>
+          <dl class="row small mb-0">
+            <dt class="col-5 text-muted">{{ t('lbl_full_name') if t is defined else 'Full Name' }}</dt>
+            <dd class="col-7 fw-semibold">{{ player.full_name }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_email') if t is defined else 'Email' }}</dt>
+            <dd class="col-7 text-break">{{ player.email }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_mobile') if t is defined else 'Mobile' }}</dt>
+            <dd class="col-7">{{ player.mobile_number }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_age') if t is defined else 'Age' }}</dt>
+            <dd class="col-7">{{ player.age }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_gender') if t is defined else 'Gender' }}</dt>
+            <dd class="col-7">{{ player.gender }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_village') if t is defined else 'Village' }}</dt>
+            <dd class="col-7">{{ player.village }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_district') if t is defined else 'District' }}</dt>
+            <dd class="col-7">{{ player.district }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_sport') if t is defined else 'Sport' }}</dt>
+            <dd class="col-7"><span class="sport-tag">{{ player.sport_name or 'N/A' }}</span></dd>
+          </dl>
+
+          {% if player.bio %}
+            <hr>
+            <div class="small">
+              <strong class="d-block text-muted mb-1">{{ t('lbl_bio') if t is defined else 'Athlete Bio' }}</strong>
+              <p class="mb-0">{{ player.bio }}</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Performance & Achievements -->
+      <div class="col-lg-8 d-flex flex-column gap-4">
+        <!-- Performance Details -->
+        <div class="dashboard-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 fw-bold mb-0">
+              <i class="bi bi-speedometer2 text-success me-2" aria-hidden="true"></i>
+              {{ t('lbl_performance_details') if t is defined else 'Performance Details' }}
+            </h2>
+            <button type="button" class="btn btn-sm btn-sport-green" data-bs-toggle="collapse" data-bs-target="#addPerformanceForm" aria-expanded="{{ 'true' if open_section == 'performance' else 'false' }}" aria-controls="addPerformanceForm">
+              <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+              {{ t('btn_add_performance') if t is defined else 'Add Performance' }}
+            </button>
+          </div>
+
+          <div class="collapse {% if open_section == 'performance' %}show{% endif %} mb-4" id="addPerformanceForm">
+            <form method="POST" action="{{ url_for('add_performance') }}" class="border rounded-3 p-3 bg-light needs-validation" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <label for="metric_title" class="form-label small fw-semibold">{{ t('col_metric') if t is defined else 'Metric / Event' }} *</label>
+                  <input type="text" class="form-control form-control-sm" id="metric_title" name="metric_title" placeholder="e.g., 100m Sprint / Batting Avg / Raid Points" required maxlength="120">
+                </div>
+                <div class="col-md-6">
+                  <label for="metric_value" class="form-label small fw-semibold">{{ t('col_score') if t is defined else 'Score / Value' }} *</label>
+                  <input type="text" class="form-control form-control-sm" id="metric_value" name="metric_value" placeholder="e.g., 11.4 sec / 48.5 / 16 pts" required maxlength="80">
+                </div>
+                <div class="col-md-4">
+                  <label for="matches_played" class="form-label small fw-semibold">{{ t('col_matches') if t is defined else 'Matches Played' }}</label>
+                  <input type="number" class="form-control form-control-sm" id="matches_played" name="matches_played" value="0" min="0" max="5000">
+                </div>
+                <div class="col-md-4">
+                  <label for="fitness_score" class="form-label small fw-semibold">{{ t('col_fitness') if t is defined else 'Fitness Score' }}</label>
+                  <input type="text" class="form-control form-control-sm" id="fitness_score" name="fitness_score" placeholder="e.g., Excellent / 92%" maxlength="50">
+                </div>
+                <div class="col-md-4">
+                  <label for="event_date" class="form-label small fw-semibold">{{ t('col_date') if t is defined else 'Event Date' }}</label>
+                  <input type="date" class="form-control form-control-sm" id="event_date" name="event_date">
+                </div>
+                <div class="col-12">
+                  <label for="perf_notes" class="form-label small fw-semibold">{{ t('lbl_notes') if t is defined else 'Notes' }}</label>
+                  <input type="text" class="form-control form-control-sm" id="perf_notes" name="notes" placeholder="District tournament or ground details" maxlength="300">
+                </div>
+              </div>
+              <div class="mt-3 text-end">
+                <button type="submit" class="btn btn-sm btn-sport-green">{{ t('btn_save_performance') if t is defined else 'Save Performance' }}</button>
+              </div>
+            </form>
+          </div>
+
+          {% if performances %}
+            <div class="table-responsive">
+              <table class="table table-hover table-sport align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>{{ t('col_metric') if t is defined else 'Metric' }}</th>
+                    <th>{{ t('col_score') if t is defined else 'Score / Value' }}</th>
+                    <th>{{ t('col_matches') if t is defined else 'Matches' }}</th>
+                    <th>{{ t('col_fitness') if t is defined else 'Fitness' }}</th>
+                    <th>{{ t('col_date') if t is defined else 'Date' }}</th>
+                    {% if 'delete_performance' in view_endpoints %}
+                      <th>{{ t('col_action') if t is defined else 'Action' }}</th>
+                    {% endif %}
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in performances %}
+                  <tr>
+                    <td class="fw-semibold">{{ item.metric_title }}</td>
+                    <td><span class="badge bg-success">{{ item.metric_value }}</span></td>
+                    <td>{{ item.matches_played }}</td>
+                    <td>{{ item.fitness_score or '-' }}</td>
+                    <td>{{ item.event_date or '-' }}</td>
+                    {% if 'delete_performance' in view_endpoints %}
+                    <td>
+                      <form method="POST" action="{{ url_for('delete_performance', perf_id=item.id) }}" class="d-inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" data-confirm="Delete this performance record?">
+                          <i class="bi bi-trash" aria-hidden="true"></i>
+                        </button>
+                      </form>
+                    </td>
+                    {% endif %}
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="alert alert-light border mb-0">
+              {{ t('empty_performance') if t is defined else 'No performance records added yet. Add your match stats and fitness benchmarks so coaches can evaluate you.' }}
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Achievements -->
+        <div class="dashboard-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 fw-bold mb-0">
+              <i class="bi bi-trophy-fill text-warning me-2" aria-hidden="true"></i>
+              {{ t('lbl_achievements') if t is defined else 'Achievements' }}
+            </h2>
+            <button type="button" class="btn btn-sm btn-sport-navy" data-bs-toggle="collapse" data-bs-target="#addAchievementForm" aria-expanded="{{ 'true' if open_section == 'achievement' else 'false' }}" aria-controls="addAchievementForm">
+              <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+              {{ t('btn_add_achievement') if t is defined else 'Add Achievement' }}
+            </button>
+          </div>
+
+          <div class="collapse {% if open_section == 'achievement' %}show{% endif %} mb-4" id="addAchievementForm">
+            <form method="POST" action="{{ url_for('add_achievement') }}" class="border rounded-3 p-3 bg-light needs-validation" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <label for="ach_title" class="form-label small fw-semibold">{{ t('lbl_achievement_title') if t is defined else 'Achievement / Medal Title' }} *</label>
+                  <input type="text" class="form-control form-control-sm" id="ach_title" name="title" placeholder="e.g., District Gold Medal" required maxlength="150">
+                </div>
+                <div class="col-md-3">
+                  <label for="ach_level" class="form-label small fw-semibold">{{ t('lbl_level') if t is defined else 'Level' }} *</label>
+                  <select class="form-select form-select-sm" id="ach_level" name="level" required>
+                    <option value="Village">Village</option>
+                    <option value="Taluk">Taluk</option>
+                    <option value="District" selected>District</option>
+                    <option value="State">State</option>
+                    <option value="National">National</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label for="award_year" class="form-label small fw-semibold">{{ t('lbl_year') if t is defined else 'Year' }} *</label>
+                  <input type="number" class="form-control form-control-sm" id="award_year" name="award_year" value="2026" min="1990" max="2030" required>
+                </div>
+                <div class="col-12">
+                  <label for="ach_description" class="form-label small fw-semibold">{{ t('lbl_description') if t is defined else 'Description' }}</label>
+                  <input type="text" class="form-control form-control-sm" id="ach_description" name="description" placeholder="Tournament name or award details" maxlength="300">
+                </div>
+              </div>
+              <div class="mt-3 text-end">
+                <button type="submit" class="btn btn-sm btn-sport-navy">{{ t('btn_save_achievement') if t is defined else 'Save Achievement' }}</button>
+              </div>
+            </form>
+          </div>
+
+          {% if achievements %}
+            <div class="list-group list-group-flush">
+              {% for ach in achievements %}
+              <div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-start gap-3">
+                <div>
+                  <h3 class="h6 fw-bold mb-1">{{ ach.title }}</h3>
+                  <div class="small text-muted mb-1">
+                    <span class="badge bg-primary me-1">{{ ach.level }}</span>
+                    <span>{{ ach.award_year }}</span>
+                  </div>
+                  {% if ach.description %}
+                    <p class="small text-muted mb-0">{{ ach.description }}</p>
+                  {% endif %}
+                </div>
+                {% if 'delete_achievement' in view_endpoints %}
+                <form method="POST" action="{{ url_for('delete_achievement', ach_id=ach.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger" data-confirm="Delete this achievement?">
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+                </form>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="alert alert-light border mb-0">
+              {{ t('empty_achievements') if t is defined else 'No achievements listed yet. Add medals, certificates, and tournament honors.' }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

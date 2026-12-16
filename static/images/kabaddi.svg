@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Kabaddi">
+  <rect width="240" height="160" rx="16" fill="#0b2545"/>
+  <path d="M0 112 L240 112 L240 160 L0 160 Z" fill="#15803d"/>
+  <!-- Mat lines -->
+  <rect x="28" y="120" width="184" height="28" rx="4" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+  <line x1="120" y1="120" x2="120" y2="148" stroke="#22c55e" stroke-width="3"/>
+  <!-- Raider & Defender dynamic emblems -->
+  <circle cx="88" cy="48" r="11" fill="#ffffff"/>
+  <path d="M84 62 L106 72 L120 62 L124 68 L104 82 L94 106 L84 106 L90 82 L72 78 L62 104 L52 100 L68 68 Z" fill="#ffffff"/>
+  <circle cx="156" cy="52" r="11" fill="#22c55e"/>
+  <path d="M150 66 L132 76 L136 84 L152 78 L156 106 L166 106 L164 78 L182 86 L186 78 L164 66 Z" fill="#22c55e"/>
+</svg>

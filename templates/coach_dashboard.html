@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-4 py-md-5">
+  <div class="container">
+    <!-- Coach Banner -->
+    <div class="dashboard-banner mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="badge bg-success mb-2">{{ t('role_coach') if t is defined else 'Coach & Scout Portal' }}</span>
+        <h1 class="h2 fw-bold mb-1">
+          {{ t('welcome_user') if t is defined else 'Welcome' }}, {{ coach.full_name }}!
+        </h1>
+        <p class="mb-0 text-white-50">
+          {{ coach.organization }} &bull; {{ coach.district }} &bull;
+          <strong class="text-white">{{ coach.sport_name or 'All Sports' }}</strong>
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('search_players') }}" class="btn btn-light fw-semibold">
+          <i class="bi bi-search me-1" aria-hidden="true"></i>
+          {{ t('nav_search_players') if t is defined else 'Search Players' }}
+        </a>
+        <a href="{{ url_for('shortlist') }}" class="btn btn-sport-green">
+          <i class="bi bi-star-fill me-1" aria-hidden="true"></i>
+          {{ t('nav_shortlist') if t is defined else 'Shortlist' }} ({{ shortlist_count }})
+        </a>
+      </div>
+    </div>
+
+    <!-- Coach KPIs -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card h-100">
+          <div class="small text-muted">{{ t('kpi_total_players') if t is defined else 'Registered Rural Players' }}</div>
+          <div class="h3 fw-bold text-dark mt-1 mb-0">{{ total_players }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card navy-accent h-100">
+          <div class="small text-muted">{{ t('kpi_matching_sport') if t is defined else 'In Your Sport Focus' }}</div>
+          <div class="h3 fw-bold text-dark mt-1 mb-0">{{ sport_players_count }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card h-100">
+          <div class="small text-muted">{{ t('kpi_shortlisted') if t is defined else 'Your Shortlisted Players' }}</div>
+          <div class="h3 fw-bold text-success mt-1 mb-0">{{ shortlist_count }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card navy-accent h-100">
+          <div class="small text-muted">{{ t('lbl_experience') if t is defined else 'Coaching Experience' }}</div>
+          <div class="h3 fw-bold text-dark mt-1 mb-0">{{ coach.experience_years }} yrs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Coach Details Card -->
+      <div class="col-lg-4">
+        <div class="dashboard-card p-4">
+          <h2 class="h5 fw-bold mb-3">{{ t('lbl_coach_profile') if t is defined else 'Scout Profile' }}</h2>
+          <dl class="row small mb-4">
+            <dt class="col-5 text-muted">{{ t('lbl_full_name') if t is defined else 'Name' }}</dt>
+            <dd class="col-7 fw-semibold">{{ coach.full_name }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_organization') if t is defined else 'Organization' }}</dt>
+            <dd class="col-7">{{ coach.organization }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_district') if t is defined else 'District' }}</dt>
+            <dd class="col-7">{{ coach.district }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_sport') if t is defined else 'Sport Focus' }}</dt>
+            <dd class="col-7"><span class="sport-tag">{{ coach.sport_name or 'All' }}</span></dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_email') if t is defined else 'Email' }}</dt>
+            <dd class="col-7 text-break">{{ coach.email }}</dd>
+
+            <dt class="col-5 text-muted">{{ t('lbl_mobile') if t is defined else 'Mobile' }}</dt>
+            <dd class="col-7">{{ coach.mobile_number }}</dd>
+          </dl>
+
+          <div class="d-grid gap-2">
+            <a href="{{ url_for('search_players') }}" class="btn btn-sport-navy">
+              <i class="bi bi-funnel-fill me-1" aria-hidden="true"></i>
+              {{ t('btn_explore_talent') if t is defined else 'Explore & Filter Players' }}
+            </a>
+            <a href="{{ url_for('shortlist') }}" class="btn btn-outline-success">
+              <i class="bi bi-list-check me-1" aria-hidden="true"></i>
+              {{ t('btn_manage_shortlist') if t is defined else 'Manage Shortlisted Players' }}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Registered Players -->
+      <div class="col-lg-8">
+        <div class="dashboard-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">{{ t('recent_players_title') if t is defined else 'Recently Registered Rural Athletes' }}</h2>
+            <a href="{{ url_for('search_players') }}" class="btn btn-sm btn-outline-primary">
+              {{ t('btn_view_all') if t is defined else 'View All' }}
+            </a>
+          </div>
+
+          {% if recent_players %}
+            <div class="table-responsive">
+              <table class="table table-hover table-sport align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>{{ t('lbl_full_name') if t is defined else 'Player' }}</th>
+                    <th>{{ t('lbl_sport') if t is defined else 'Sport' }}</th>
+                    <th>{{ t('lbl_village') if t is defined else 'Village' }}</th>
+                    <th>{{ t('lbl_district') if t is defined else 'District' }}</th>
+                    <th>{{ t('lbl_age') if t is defined else 'Age' }}</th>
+                    <th>{{ t('col_action') if t is defined else 'Scout' }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for p in recent_players %}
+                  <tr>
+                    <td class="fw-semibold">{{ p.full_name }}</td>
+                    <td><span class="sport-tag">{{ p.sport_name or 'N/A' }}</span></td>
+                    <td>{{ p.village }}</td>
+                    <td>{{ p.district }}</td>
+                    <td>{{ p.age }}</td>
+                    <td>
+                      <a href="{{ url_for('search_players', q=p.full_name) }}" class="btn btn-sm btn-sport-green">
+                        {{ t('btn_inspect') if t is defined else 'Inspect' }}
+                      </a>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="alert alert-light border mb-0">
+              {{ t('empty_players') if t is defined else 'No players registered yet. Share the platform with local schools and village grounds.' }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

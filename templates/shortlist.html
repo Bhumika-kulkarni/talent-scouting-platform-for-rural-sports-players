@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-4 py-md-5">
+  <div class="container">
+    <div class="dashboard-banner mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="badge bg-success mb-2">{{ t('role_coach') if t is defined else 'Scout Shortlist' }}</span>
+        <h1 class="h2 fw-bold mb-1">{{ t('shortlist_title') if t is defined else 'Manage Shortlisted Players' }}</h1>
+        <p class="mb-0 text-white-50">{{ t('shortlist_subtitle') if t is defined else 'Review scouted rural athletes, update trial status, add evaluation notes, or remove entries.' }}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('coach_dashboard') }}" class="btn btn-outline-light-sport">{{ t('btn_back_dashboard') if t is defined else 'Dashboard' }}</a>
+        <a href="{{ url_for('search_players') }}" class="btn btn-light fw-semibold">
+          <i class="bi bi-search me-1" aria-hidden="true"></i>
+          {{ t('nav_search_players') if t is defined else 'Search Players' }}
+        </a>
+      </div>
+    </div>
+
+    {% if shortlisted %}
+      <div class="row g-4">
+        {% for item in shortlisted %}
+        <div class="col-12">
+          <article class="dashboard-card p-4">
+            <div class="row g-3 align-items-center">
+              <div class="col-lg-5">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <h2 class="h5 fw-bold mb-0">{{ item.full_name }}</h2>
+                  <span class="sport-tag">{{ item.sport_name or 'N/A' }}</span>
+                  <span class="badge bg-primary">{{ item.status }}</span>
+                </div>
+                <p class="small text-muted mb-2">
+                  {{ item.village }}, {{ item.district }} &bull; {{ item.age }} yrs &bull; {{ item.gender }}
+                </p>
+                <p class="small mb-0">
+                  <i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ item.mobile_number }} &bull;
+                  <i class="bi bi-envelope ms-2 me-1" aria-hidden="true"></i>{{ item.email }}
+                </p>
+              </div>
+
+              <div class="col-lg-5">
+                <form method="POST" action="{{ url_for('update_shortlist', shortlist_id=item.shortlist_id) }}" class="row g-2">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <div class="col-sm-5">
+                    <label for="status_{{ item.shortlist_id }}" class="form-label small fw-semibold mb-1">{{ t('lbl_status') if t is defined else 'Status' }}</label>
+                    <select class="form-select form-select-sm" id="status_{{ item.shortlist_id }}" name="status">
+                      {% for st in ['Shortlisted', 'Under Review', 'Trial Invited', 'Selected'] %}
+                        <option value="{{ st }}" {% if item.status == st %}selected{% endif %}>{{ st }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="col-sm-7">
+                    <label for="notes_{{ item.shortlist_id }}" class="form-label small fw-semibold mb-1">{{ t('lbl_scout_notes') if t is defined else 'Scout Notes' }}</label>
+                    <input type="text" class="form-control form-control-sm" id="notes_{{ item.shortlist_id }}" name="scout_notes" value="{{ item.scout_notes or '' }}" placeholder="e.g., Strong pace, invite to camp" maxlength="300">
+                  </div>
+                  <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-sm btn-sport-green">{{ t('btn_update') if t is defined else 'Update Status' }}</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="col-lg-2 text-lg-end">
+                <form method="POST" action="{{ url_for('remove_shortlist', shortlist_id=item.shortlist_id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger w-100" data-confirm="Remove this player from your shortlist?">
+                    <i class="bi bi-trash me-1" aria-hidden="true"></i>
+                    {{ t('btn_remove') if t is defined else 'Remove' }}
+                  </button>
+                </form>
+              </div>
+            </div>
+          </article>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="dashboard-card p-5 text-center">
+        <i class="bi bi-star fs-1 text-muted d-block mb-2" aria-hidden="true"></i>
+        <h2 class="h5 fw-bold">{{ t('empty_shortlist_title') if t is defined else 'Your Shortlist Is Empty' }}</h2>
+        <p class="small text-muted mb-3">{{ t('empty_shortlist_desc') if t is defined else 'Search rural athletes by sport or district and click Shortlist Player to track top prospects.' }}</p>
+        <a href="{{ url_for('search_players') }}" class="btn btn-sport-navy">{{ t('btn_explore_talent') if t is defined else 'Search Players' }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

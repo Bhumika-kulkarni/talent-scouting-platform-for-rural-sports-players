@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Rural Sports Talent Scouting Stadium Banner">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2545"/>
+      <stop offset="55%" stop-color="#13315c"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="fieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stadium sky -->
+  <rect width="800" height="500" rx="24" fill="url(#skyGrad)"/>
+
+  <!-- Stadium floodlight beams -->
+  <polygon points="120,40 280,340 40,340" fill="url(#beamGrad)"/>
+  <polygon points="680,40 760,340 520,340" fill="url(#beamGrad)"/>
+  <circle cx="120" cy="40" r="10" fill="#ffffff" opacity="0.9"/>
+  <circle cx="680" cy="40" r="10" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Distant stadium arch -->
+  <path d="M40 310 Q400 180 760 310" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="3"/>
+  <path d="M80 325 Q400 215 720 325" fill="none" stroke="#22c55e" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Rising star / scouting emblem -->
+  <circle cx="400" cy="140" r="46" fill="#ffffff" fill-opacity="0.1"/>
+  <polygon points="400,104 410,129 437,131 416,148 423,174 400,160 377,174 384,148 363,131 390,129" fill="#22c55e"/>
+
+  <!-- Green turf field -->
+  <path d="M0 330 Q400 295 800 330 L800 500 L0 500 Z" fill="url(#fieldGrad)"/>
+  <!-- Track & pitch lines -->
+  <path d="M60 375 Q400 345 740 375" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3"/>
+  <path d="M20 425 Q400 390 780 425" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="10 8"/>
+  <ellipse cx="400" cy="405" rx="95" ry="26" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.5"/>
+
+  <!-- Runner / Athlete silhouette left -->
+  <g transform="translate(215, 250)" fill="#ffffff">
+    <circle cx="38" cy="18" r="12"/>
+    <path d="M32 32 L52 46 L72 34 L76 42 L52 58 L42 82 L64 114 L54 120 L32 88 L14 118 L4 112 L26 78 L24 52 L6 62 L2 54 Z"/>
+  </g>
+
+  <!-- Football / Cricket / Victory athlete silhouette center-right -->
+  <g transform="translate(500, 240)" fill="#ffffff">
+    <circle cx="34" cy="18" r="12"/>
+    <path d="M26 32 L46 34 L66 10 L74 16 L50 48 L48 82 L66 122 L56 126 L38 88 L22 126 L12 122 L28 80 L24 50 L4 44 L8 36 Z"/>
+  </g>
+
+  <!-- Floating stat badge -->
+  <g transform="translate(260, 442)">
+    <rect width="280" height="36" rx="18" fill="#0b2545" fill-opacity="0.88" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="140" y="23" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">GRASSROOTS TO NATIONAL ARENAS</text>
+  </g>
+</svg>

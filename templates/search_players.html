@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-4 py-md-5">
+  <div class="container">
+    <div class="dashboard-banner mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <span class="badge bg-success mb-2">{{ t('role_coach') if t is defined else 'Scout Discovery' }}</span>
+        <h1 class="h2 fw-bold mb-1">{{ t('search_players_title') if t is defined else 'Search & Filter Rural Players' }}</h1>
+        <p class="mb-0 text-white-50">{{ t('search_players_subtitle') if t is defined else 'Filter registered athletes by sport, district, or keyword and inspect their performance before shortlisting.' }}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('coach_dashboard') }}" class="btn btn-outline-light-sport">{{ t('btn_back_dashboard') if t is defined else 'Dashboard' }}</a>
+        <a href="{{ url_for('shortlist') }}" class="btn btn-light fw-semibold">
+          <i class="bi bi-star-fill text-success me-1" aria-hidden="true"></i>
+          {{ t('nav_shortlist') if t is defined else 'Shortlist' }} ({{ shortlisted_ids|length }})
+        </a>
+      </div>
+    </div>
+
+    <!-- Search & Filter Form -->
+    <div class="dashboard-card p-4 mb-4">
+      <form method="GET" action="{{ url_for('search_players') }}" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label for="q" class="form-label fw-semibold">{{ t('lbl_search_keyword') if t is defined else 'Search Name, Village, or District' }}</label>
+          <input type="text" class="form-control" id="q" name="q" value="{{ search_query }}" placeholder="e.g., Rahul, Mandya, Kabaddi...">
+        </div>
+        <div class="col-md-3">
+          <label for="sport_id" class="form-label fw-semibold">{{ t('lbl_filter_sport') if t is defined else 'Filter by Sport' }}</label>
+          <select class="form-select" id="sport_id" name="sport_id">
+            <option value="">{{ t('opt_all_sports') if t is defined else 'All Sports' }}</option>
+            {% for sport in sports_list %}
+              <option value="{{ sport.id }}" {% if selected_sport_id|string == sport.id|string %}selected{% endif %}>{{ sport.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label for="district" class="form-label fw-semibold">{{ t('lbl_filter_district') if t is defined else 'Filter by District' }}</label>
+          <select class="form-select" id="district" name="district">
+            <option value="">{{ t('opt_all_districts') if t is defined else 'All Districts' }}</option>
+            {% for dist in districts_list %}
+              <option value="{{ dist }}" {% if selected_district|lower == dist|lower %}selected{% endif %}>{{ dist }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-grid gap-2">
+          <button type="submit" class="btn btn-sport-green">
+            <i class="bi bi-search me-1" aria-hidden="true"></i>
+            {{ t('btn_search') if t is defined else 'Search' }}
+          </button>
+          {% if search_query or selected_sport_id or selected_district %}
+            <a href="{{ url_for('search_players') }}" class="btn btn-sm btn-outline-secondary">{{ t('btn_reset') if t is defined else 'Reset' }}</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Count -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 fw-bold mb-0">
+        {{ t('lbl_matching_players') if t is defined else 'Players Found' }}: <span class="text-success">{{ players|length }}</span>
+      </h2>
+    </div>
+
+    {% if players %}
+      <div class="row g-4">
+        {% for player in players %}
+        <div class="col-lg-6">
+          <article class="dashboard-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+              <div>
+                <h3 class="h5 fw-bold mb-1 text-dark">{{ player.full_name }}</h3>
+                <div class="small text-muted">
+                  <i class="bi bi-geo-alt-fill text-success me-1" aria-hidden="true"></i>
+                  {{ player.village }}, {{ player.district }} &bull; {{ player.age }} yrs &bull; {{ player.gender }}
+                </div>
+              </div>
+              <span class="sport-tag">{{ player.sport_name or 'N/A' }}</span>
+            </div>
+
+            {% if player.bio %}
+              <p class="small text-muted mb-3">{{ player.bio }}</p>
+            {% endif %}
+
+            <!-- Performance & Achievements Snapshot -->
+            <div class="bg-light rounded-3 p-3 mb-3 flex-grow-1">
+              <div class="d-flex justify-content-between small fw-semibold mb-2">
+                <span><i class="bi bi-speedometer2 text-success me-1" aria-hidden="true"></i>{{ t('lbl_performance_details') if t is defined else 'Performance' }} ({{ player.performances|length }})</span>
+                <span><i class="bi bi-trophy-fill text-warning me-1" aria-hidden="true"></i>{{ t('lbl_achievements') if t is defined else 'Achievements' }} ({{ player.achievements|length }})</span>
+              </div>
+
+              {% if player.performances %}
+                <ul class="list-unstyled small mb-2">
+                  {% for perf in player.performances[:2] %}
+                  <li class="mb-1">
+                    <strong>{{ perf.metric_title }}:</strong>
+                    <span class="badge bg-success">{{ perf.metric_value }}</span>
+                    {% if perf.fitness_score %}<span class="text-muted">({{ perf.fitness_score }})</span>{% endif %}
+                  </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p class="small text-muted mb-2">{{ t('no_perf_recorded') if t is defined else 'No performance metrics recorded yet.' }}</p>
+              {% endif %}
+
+              {% if player.achievements %}
+                <div class="small text-primary">
+                  <i class="bi bi-award me-1" aria-hidden="true"></i>
+                  {{ player.achievements[0].title }} ({{ player.achievements[0].level }}, {{ player.achievements[0].award_year }})
+                </div>
+              {% endif %}
+
+              {% if player.performances|length > 2 or player.achievements|length > 1 %}
+                <button type="button" class="btn btn-link btn-sm p-0 mt-2 text-decoration-none" data-bs-toggle="modal" data-bs-target="#playerModal{{ player.id }}">
+                  {{ t('btn_view_full_stats') if t is defined else 'View Full Performance & Achievements' }}
+                </button>
+              {% endif %}
+            </div>
+
+            <!-- Action Row -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+              <div class="small text-muted">
+                <i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ player.mobile_number }}
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#playerModal{{ player.id }}">
+                  {{ t('btn_details') if t is defined else 'View Details' }}
+                </button>
+
+                {% if player.id in shortlisted_ids %}
+                  <a href="{{ url_for('shortlist') }}" class="btn btn-sm btn-success">
+                    <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>
+                    {{ t('lbl_shortlisted') if t is defined else 'Shortlisted' }}
+                  </a>
+                {% else %}
+                  <form method="POST" action="{{ url_for('add_to_shortlist', player_id=player.id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-sport-navy">
+                      <i class="bi bi-star me-1" aria-hidden="true"></i>
+                      {{ t('btn_shortlist_player') if t is defined else 'Shortlist Player' }}
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Player Full Details Modal -->
+        <div class="modal fade" id="playerModal{{ player.id }}" tabindex="-1" aria-labelledby="playerModalLabel{{ player.id }}" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+              <div class="modal-header bg-dark text-white">
+                <h3 class="modal-title h5 fw-bold" id="playerModalLabel{{ player.id }}">{{ player.full_name }} &mdash; {{ player.sport_name or 'Athlete' }}</h3>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <p class="small text-muted mb-3">
+                  <strong>{{ t('lbl_village') if t is defined else 'Village' }}:</strong> {{ player.village }} |
+                  <strong>{{ t('lbl_district') if t is defined else 'District' }}:</strong> {{ player.district }} |
+                  <strong>{{ t('lbl_age') if t is defined else 'Age' }}:</strong> {{ player.age }} |
+                  <strong>{{ t('lbl_mobile') if t is defined else 'Mobile' }}:</strong> {{ player.mobile_number }} |
+                  <strong>{{ t('lbl_email') if t is defined else 'Email' }}:</strong> {{ player.email }}
+                </p>
+
+                <h4 class="h6 fw-bold">{{ t('lbl_performance_details') if t is defined else 'Performance Records' }}</h4>
+                {% if player.performances %}
+                  <div class="table-responsive mb-3">
+                    <table class="table table-sm table-bordered">
+                      <thead>
+                        <tr>
+                          <th>Metric</th>
+                          <th>Value</th>
+                          <th>Matches</th>
+                          <th>Fitness</th>
+                          <th>Date</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for pf in player.performances %}
+                        <tr>
+                          <td>{{ pf.metric_title }}</td>
+                          <td>{{ pf.metric_value }}</td>
+                          <td>{{ pf.matches_played }}</td>
+                          <td>{{ pf.fitness_score or '-' }}</td>
+                          <td>{{ pf.event_date or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                {% else %}
+                  <p class="small text-muted">No performance records yet.</p>
+                {% endif %}
+
+                <h4 class="h6 fw-bold">{{ t('lbl_achievements') if t is defined else 'Achievements' }}</h4>
+                {% if player.achievements %}
+                  <ul class="list-group list-group-flush">
+                    {% for ach in player.achievements %}
+                    <li class="list-group-item px-0">
+                      <strong>{{ ach.title }}</strong> ({{ ach.level }}, {{ ach.award_year }})
+                      {% if ach.description %}<div class="small text-muted">{{ ach.description }}</div>{% endif %}
+                    </li>
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  <p class="small text-muted mb-0">No achievements listed yet.</p>
+                {% endif %}
+              </div>
+              <div class="modal-footer">
+                {% if player.id not in shortlisted_ids %}
+                <form method="POST" action="{{ url_for('add_to_shortlist', player_id=player.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sport-green">{{ t('btn_shortlist_player') if t is defined else 'Shortlist Player' }}</button>
+                </form>
+                {% endif %}
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ t('btn_close') if t is defined else 'Close' }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="dashboard-card p-5 text-center">
+        <i class="bi bi-search fs-1 text-muted d-block mb-2" aria-hidden="true"></i>
+        <h3 class="h5 fw-bold">{{ t('empty_search_title') if t is defined else 'No Players Match Your Filters' }}</h3>
+        <p class="small text-muted mb-3">{{ t('empty_search_desc') if t is defined else 'Try clearing the district or sport filter to view all registered rural players.' }}</p>
+        <a href="{{ url_for('search_players') }}" class="btn btn-sport-green">{{ t('btn_show_all_players') if t is defined else 'Show All Players' }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

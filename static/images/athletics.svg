@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Athletics">
+  <rect width="240" height="160" rx="16" fill="#0b2545"/>
+  <path d="M0 112 Q120 96 240 112 L240 160 L0 160 Z" fill="#15803d"/>
+  <!-- Track lanes -->
+  <path d="M10 128 Q120 114 230 128" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M10 142 Q120 128 230 142" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Sprinter -->
+  <circle cx="132" cy="42" r="11" fill="#ffffff"/>
+  <path d="M126 55 L146 66 L166 54 L170 62 L144 78 L134 94 L158 112 L150 118 L124 98 L102 118 L94 112 L116 90 L114 68 L94 76 L90 68 Z" fill="#ffffff"/>
+  <!-- Speed lines -->
+  <line x1="42" y1="54" x2="82" y2="54" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="30" y1="68" x2="76" y2="68" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="48" y1="82" x2="84" y2="82" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

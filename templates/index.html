@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Banner Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-pill mb-3">
+          <i class="bi bi-award-fill" aria-hidden="true"></i>
+          {{ t('hero_badge') if t is defined else 'Discovering Rural Champions' }}
+        </span>
+        <h1 class="hero-title mb-3">
+          {{ t('hero_title') if t is defined else 'Talent scouting platform for rural sports players' }}
+        </h1>
+        <p class="hero-subtitle mb-4">
+          {{ t('hero_subtitle') if t is defined else 'Giving dedicated athletes from every village and district a digital stage to showcase match performance, verified achievements, and connect directly with coaches and scouts.' }}
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mb-3">
+          <a href="{{ url_for('player_register') }}" class="btn btn-sport-green btn-lg">
+            <i class="bi bi-person-plus-fill me-2" aria-hidden="true"></i>
+            {{ t('btn_player_register') if t is defined else 'Player Registration' }}
+          </a>
+          <a href="{{ url_for('coach_register') }}" class="btn btn-outline-light-sport btn-lg">
+            <i class="bi bi-shield-check me-2" aria-hidden="true"></i>
+            {{ t('btn_coach_register') if t is defined else 'Coach Registration' }}
+          </a>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 align-items-center small">
+          <span class="text-white-50">{{ t('already_registered') if t is defined else 'Already registered?' }}</span>
+          <a href="{{ url_for('player_login') }}" class="text-white fw-semibold text-decoration-underline">
+            {{ t('btn_player_login') if t is defined else 'Player Login' }}
+          </a>
+          <span class="text-white-50">|</span>
+          <a href="{{ url_for('coach_login') }}" class="text-white fw-semibold text-decoration-underline">
+            {{ t('btn_coach_login') if t is defined else 'Coach Login' }}
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-image-card">
+          <img src="{{ url_for('static', filename='images/hero-banner.svg') }}" alt="Rural athletes competing in stadium banner" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Highlight Strip -->
+<section class="highlight-strip py-4">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="stat-tile h-100">
+          <div class="stat-value">6</div>
+          <div class="stat-label">{{ t('stat_sports') if t is defined else 'Core Sports Categories' }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-tile h-100">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">{{ t('stat_rural') if t is defined else 'Village & District Reach' }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-tile h-100">
+          <div class="stat-value">3</div>
+          <div class="stat-label">{{ t('stat_languages') if t is defined else 'Languages Supported' }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-tile h-100">
+          <div class="stat-value">Direct</div>
+          <div class="stat-label">{{ t('stat_scouting') if t is defined else 'Coach Shortlisting' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section-padding bg-white">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-badge">{{ t('about_badge') if t is defined else 'About The Platform' }}</span>
+        <h2 class="section-heading mb-3">
+          {{ t('about_title') if t is defined else 'Bridging Rural Grassroots Talent With Professional Scouts' }}
+        </h2>
+        <p class="text-muted mb-3">
+          {{ t('about_p1') if t is defined else 'Millions of talented athletes across rural villages train tirelessly without access to formal scouting networks. Our platform creates verified digital sports profiles so no promising player goes unnoticed.' }}
+        </p>
+        <p class="text-muted mb-4">
+          {{ t('about_p2') if t is defined else 'Players can record match statistics, fitness metrics, and tournament medals, while coaches and scouts search by sport and district to shortlist top prospects.' }}
+        </p>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5" aria-hidden="true"></i>
+              <div>
+                <h3 class="h6 fw-bold mb-1">{{ t('about_feat1_title') if t is defined else 'Verified Player Profiles' }}</h3>
+                <p class="small text-muted mb-0">{{ t('about_feat1_desc') if t is defined else 'Village, district, sport category, and performance history in one place.' }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5" aria-hidden="true"></i>
+              <div>
+                <h3 class="h6 fw-bold mb-1">{{ t('about_feat2_title') if t is defined else 'Smart Scout Filtering' }}</h3>
+                <p class="small text-muted mb-0">{{ t('about_feat2_desc') if t is defined else 'Coaches filter by sport and district and shortlist talented athletes instantly.' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="feature-card p-4">
+              <div class="fs-2 text-success mb-2"><i class="bi bi-person-badge" aria-hidden="true"></i></div>
+              <h3 class="h5 fw-bold">{{ t('how_step1_title') if t is defined else '1. Register Profile' }}</h3>
+              <p class="small text-muted mb-0">{{ t('how_step1_desc') if t is defined else 'Players sign up with village, district, age, and primary sport.' }}</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature-card p-4">
+              <div class="fs-2 text-primary mb-2"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></div>
+              <h3 class="h5 fw-bold">{{ t('how_step2_title') if t is defined else '2. Track Stats' }}</h3>
+              <p class="small text-muted mb-0">{{ t('how_step2_desc') if t is defined else 'Log match scores, speed, stamina, and tournament achievements.' }}</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature-card p-4">
+              <div class="fs-2 text-success mb-2"><i class="bi bi-search" aria-hidden="true"></i></div>
+              <h3 class="h5 fw-bold">{{ t('how_step3_title') if t is defined else '3. Scout Discovery' }}</h3>
+              <p class="small text-muted mb-0">{{ t('how_step3_desc') if t is defined else 'Verified coaches search across rural districts to discover talent.' }}</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature-card p-4">
+              <div class="fs-2 text-primary mb-2"><i class="bi bi-star-fill" aria-hidden="true"></i></div>
+              <h3 class="h5 fw-bold">{{ t('how_step4_title') if t is defined else '4. Get Shortlisted' }}</h3>
+              <p class="small text-muted mb-0">{{ t('how_step4_desc') if t is defined else 'Coaches shortlist top players for trials, academies, and camps.' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sports Categories Section -->
+<section id="sports" class="section-padding">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">{{ t('sports_badge') if t is defined else 'Sports Disciplines' }}</span>
+      <h2 class="section-heading">{{ t('sports_title') if t is defined else 'Explore Supported Sports Categories' }}</h2>
+      <p class="text-muted mx-auto" style="max-width: 60ch;">
+        {{ t('sports_subtitle') if t is defined else 'Choose your primary sport during registration and start building your competitive scouting portfolio.' }}
+      </p>
+    </div>
+
+    {% set sports_cards = [
+      ('Cricket', 'images/cricket.svg', 'Batting, bowling, all-rounder match records and district league stats.'),
+      ('Football', 'images/football.svg', 'Goals, assists, stamina, and rural club tournament performance.'),
+      ('Volleyball', 'images/volleyball.svg', 'Spikes, blocks, serves, and inter-village championship highlights.'),
+      ('Kabaddi', 'images/kabaddi.svg', 'Raid points, tackle streaks, agility, and rural mat & mud records.'),
+      ('Athletics', 'images/athletics.svg', 'Sprints, long distance, jumps, throws, and verified timing records.'),
+      ('Badminton', 'images/badminton.svg', 'Singles & doubles rankings, match wins, and agility scores.')
+    ] %}
+
+    <div class="row g-4">
+      {% for sport_name, sport_img, sport_desc in sports_cards %}
+      <div class="col-md-6 col-lg-4">
+        <article class="sport-card d-flex flex-column">
+          <img src="{{ url_for('static', filename=sport_img) }}" alt="{{ sport_name }} illustration" class="sport-card-img">
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h3 class="h5 fw-bold mb-0 text-dark">{{ sport_name }}</h3>
+              <span class="sport-tag">{{ t('tag_open') if t is defined else 'Open Scouting' }}</span>
+            </div>
+            <p class="small text-muted flex-grow-1 mb-3">{{ sport_desc }}</p>
+            <div class="d-flex gap-2">
+              <a href="{{ url_for('player_register') }}?sport={{ sport_name }}" class="btn btn-sm btn-sport-green flex-grow-1">
+                {{ t('btn_join_as_player') if t is defined else 'Join as Player' }}
+              </a>
+              <a href="{{ url_for('coach_login') }}" class="btn btn-sm btn-sport-navy">
+                {{ t('btn_scout') if t is defined else 'Scout' }}
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section-padding pt-2">
+  <div class="container">
+    <div class="contact-box">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-success mb-2">{{ t('contact_badge') if t is defined else 'Get In Touch' }}</span>
+          <h2 class="h2 fw-bold text-white mb-2">
+            {{ t('contact_title') if t is defined else 'Need Help Registering a Rural Athlete or Academy?' }}
+          </h2>
+          <p class="text-white-50 mb-0">
+            {{ t('contact_desc') if t is defined else 'Our rural sports outreach team supports schools, gram panchayat grounds, and district coaches across India.' }}
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <div class="bg-white text-dark rounded-4 p-4 shadow-sm">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <i class="bi bi-envelope-fill text-success fs-4" aria-hidden="true"></i>
+              <div>
+                <div class="small text-muted">{{ t('contact_email_label') if t is defined else 'Support Email' }}</div>
+                <div class="fw-bold">support@ruralsportsscout.in</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <i class="bi bi-telephone-fill text-primary fs-4" aria-hidden="true"></i>
+              <div>
+                <div class="small text-muted">{{ t('contact_phone_label') if t is defined else 'Scouting Helpline' }}</div>
+                <div class="fw-bold">+91 98765 43210</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-geo-alt-fill text-success fs-4" aria-hidden="true"></i>
+              <div>
+                <div class="small text-muted">{{ t('contact_office_label') if t is defined else 'Regional Outreach' }}</div>
+                <div class="fw-bold">Bengaluru &amp; Rural District Hubs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

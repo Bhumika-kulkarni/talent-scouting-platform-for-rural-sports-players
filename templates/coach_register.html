@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-padding py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h1 class="h3 fw-bold mb-1">
+              <i class="bi bi-shield-check me-2" aria-hidden="true"></i>
+              {{ t('coach_reg_title') if t is defined else 'Coach & Scout Registration' }}
+            </h1>
+            <p class="small mb-0 text-white-50">
+              {{ t('coach_reg_subtitle') if t is defined else 'Register as a verified coach or talent scout to search and shortlist rural athletes.' }}
+            </p>
+          </div>
+
+          <div class="p-4 p-md-5">
+            <form method="POST" action="{{ url_for('coach_register') }}" class="needs-validation" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="full_name" class="form-label fw-semibold">{{ t('lbl_full_name') if t is defined else 'Full Name' }} *</label>
+                  <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.get('full_name', '') }}" required minlength="2" maxlength="120" autocomplete="name">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email" class="form-label fw-semibold">{{ t('lbl_email') if t is defined else 'Email Address' }} *</label>
+                  <input type="email" class="form-control" id="email" name="email" value="{{ form_data.get('email', '') }}" required maxlength="150" autocomplete="email">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="mobile_number" class="form-label fw-semibold">{{ t('lbl_mobile') if t is defined else 'Mobile Number' }} *</label>
+                  <input type="tel" class="form-control" id="mobile_number" name="mobile_number" value="{{ form_data.get('mobile_number', '') }}" required pattern="[0-9]{10,15}" placeholder="10-digit mobile number" autocomplete="tel">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="organization" class="form-label fw-semibold">{{ t('lbl_organization') if t is defined else 'Academy / School / Club' }} *</label>
+                  <input type="text" class="form-control" id="organization" name="organization" value="{{ form_data.get('organization', '') }}" required maxlength="150">
+                </div>
+
+                <div class="col-md-4">
+                  <label for="district" class="form-label fw-semibold">{{ t('lbl_district') if t is defined else 'District' }} *</label>
+                  <input type="text" class="form-control" id="district" name="district" value="{{ form_data.get('district', '') }}" required maxlength="120">
+                </div>
+
+                <div class="col-md-4">
+                  <label for="sport_id" class="form-label fw-semibold">{{ t('lbl_sport') if t is defined else 'Scouting Sport' }} *</label>
+                  <select class="form-select" id="sport_id" name="sport_id" required>
+                    <option value="">{{ t('opt_select_sport') if t is defined else 'Select Sport' }}</option>
+                    {% for sport in sports_list %}
+                      <option value="{{ sport.id }}" {% if form_data.get('sport_id')|string == sport.id|string %}selected{% endif %}>{{ sport.name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="experience_years" class="form-label fw-semibold">{{ t('lbl_experience') if t is defined else 'Experience (Years)' }} *</label>
+                  <input type="number" class="form-control" id="experience_years" name="experience_years" value="{{ form_data.get('experience_years', '0') }}" required min="0" max="60">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="password" class="form-label fw-semibold">{{ t('lbl_password') if t is defined else 'Password' }} *</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="password" name="password" required minlength="6" autocomplete="new-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-pressed="false">Show</button>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="confirm_password" class="form-label fw-semibold">{{ t('lbl_confirm_password') if t is defined else 'Confirm Password' }} *</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" required minlength="6" autocomplete="new-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="confirm_password" aria-pressed="false">Show</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-sport-navy btn-lg">
+                  {{ t('btn_create_coach_account') if t is defined else 'Register as Coach / Scout' }}
+                </button>
+              </div>
+            </form>
+
+            <div class="text-center mt-4 small">
+              {{ t('already_registered') if t is defined else 'Already registered?' }}
+              <a href="{{ url_for('coach_login') }}" class="fw-bold text-primary text-decoration-none">
+                {{ t('btn_coach_login') if t is defined else 'Coach Login' }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

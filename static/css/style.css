@@ -1,0 +1,371 @@
+:root {
+  --navy-950: #071931;
+  --navy-900: #0b2545;
+  --navy-800: #13315c;
+  --navy-700: #1d4ed8;
+  --green-700: #15803d;
+  --green-600: #16a34a;
+  --green-500: #22c55e;
+  --green-50: #f0fdf4;
+  --surface-white: #ffffff;
+  --surface-muted: #f8fafc;
+  --border-subtle: #e2e8f0;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+  --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.08);
+  --shadow-md: 0 10px 28px rgba(11, 37, 69, 0.12);
+  --radius-lg: 1rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  background-color: var(--surface-muted);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Focus visibility for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+/* Navbar */
+.site-navbar {
+  background: linear-gradient(90deg, var(--navy-950) 0%, var(--navy-900) 65%, var(--navy-800) 100%);
+  border-bottom: 3px solid var(--green-500);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-navbar .navbar-brand {
+  color: var(--surface-white);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--green-600);
+  color: var(--surface-white);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.site-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+  color: var(--surface-white);
+  background-color: rgba(34, 197, 94, 0.18);
+}
+
+/* Buttons */
+.btn-sport-green {
+  background-color: var(--green-700);
+  border-color: var(--green-700);
+  color: var(--surface-white);
+  font-weight: 600;
+  border-radius: 0.65rem;
+  padding: 0.6rem 1.25rem;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-sport-green:hover,
+.btn-sport-green:focus {
+  background-color: var(--green-600);
+  border-color: var(--green-600);
+  color: var(--surface-white);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.28);
+}
+
+.btn-sport-navy {
+  background-color: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--surface-white);
+  font-weight: 600;
+  border-radius: 0.65rem;
+  padding: 0.6rem 1.25rem;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-sport-navy:hover,
+.btn-sport-navy:focus {
+  background-color: var(--navy-800);
+  border-color: var(--navy-800);
+  color: var(--surface-white);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(11, 37, 69, 0.25);
+}
+
+.btn-outline-light-sport {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: var(--surface-white);
+  font-weight: 600;
+  border-radius: 0.65rem;
+  padding: 0.55rem 1.2rem;
+}
+
+.btn-outline-light-sport:hover {
+  background-color: var(--surface-white);
+  color: var(--navy-900);
+}
+
+/* Hero Banner */
+.hero-section {
+  background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--green-700) 100%);
+  color: var(--surface-white);
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #bbf7d0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.hero-title {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.08rem;
+  max-width: 60ch;
+}
+
+.hero-image-card {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(7, 25, 49, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background-color: var(--navy-900);
+}
+
+/* Highlight strip */
+.highlight-strip {
+  background-color: var(--surface-white);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.stat-tile {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--green-600);
+  background-color: var(--surface-muted);
+  border-radius: 0.65rem;
+}
+
+.stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Section styling */
+.section-padding {
+  padding: 4rem 0;
+}
+
+.section-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green-700);
+  background-color: var(--green-50);
+  border: 1px solid #bbf7d0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.section-heading {
+  color: var(--navy-900);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+}
+
+/* Cards */
+.sport-card,
+.feature-card,
+.dashboard-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+}
+
+.sport-card:hover,
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-500);
+}
+
+.sport-card-img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-top-left-radius: calc(var(--radius-lg) - 1px);
+  border-top-right-radius: calc(var(--radius-lg) - 1px);
+  background-color: var(--navy-900);
+}
+
+.sport-tag {
+  display: inline-block;
+  background-color: var(--green-50);
+  color: var(--green-700);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* Auth & Dashboard forms */
+.auth-card {
+  background-color: var(--surface-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.auth-card-header {
+  background: linear-gradient(90deg, var(--navy-900) 0%, var(--green-700) 100%);
+  color: var(--surface-white);
+  padding: 1.5rem 1.75rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.2);
+}
+
+/* Dashboard Hero */
+.dashboard-banner {
+  background: linear-gradient(90deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--green-700) 100%);
+  color: var(--surface-white);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--green-600);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-card.navy-accent {
+  border-top-color: var(--navy-900);
+}
+
+/* Contact section */
+.contact-box {
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: var(--surface-white);
+  border-radius: 1.25rem;
+  padding: 2.5rem;
+  border-bottom: 4px solid var(--green-500);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--navy-950);
+  color: rgba(255, 255, 255, 0.85);
+  border-top: 4px solid var(--green-600);
+  padding: 3rem 0 1.5rem;
+  margin-top: auto;
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--green-500);
+  text-decoration: underline;
+}
+
+/* Responsive tables */
+.table-sport thead th {
+  background-color: var(--navy-900);
+  color: var(--surface-white);
+  border-color: var(--navy-800);
+  font-weight: 600;
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang|default('en') }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent scouting platform for rural sports players</title>
+  <meta name="description" content="Talent scouting platform for rural sports players connecting grassroots athletes with coaches and scouts across districts.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Consistent Navigation Bar -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+          <span class="brand-badge" aria-hidden="true">TS</span>
+          <span>Talent scouting platform for rural sports players</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+            <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">
+                {{ t('nav_home') if t is defined else 'Home' }}
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#about">
+                {{ t('nav_about') if t is defined else 'About' }}
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#sports">
+                {{ t('nav_sports') if t is defined else 'Sports' }}
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#contact">
+                {{ t('nav_contact') if t is defined else 'Contact' }}
+              </a>
+            </li>
+
+            {% if session.get('user_role') == 'player' %}
+              <li class="nav-item">
+                <a class="nav-link {% if request.endpoint == 'player_dashboard' %}active{% endif %}" href="{{ url_for('player_dashboard') }}">
+                  {{ t('nav_dashboard') if t is defined else 'Dashboard' }}
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.endpoint == 'player_profile' %}active{% endif %}" href="{{ url_for('player_profile') }}">
+                  {{ t('nav_profile') if t is defined else 'Profile' }}
+                </a>
+              </li>
+              <li class="nav-item ms-lg-2">
+                <a class="btn btn-sm btn-outline-light-sport" href="{{ url_for('logout') }}">
+                  {{ t('nav_logout') if t is defined else 'Logout' }}
+                </a>
+              </li>
+            {% elif session.get('user_role') == 'coach' %}
+              <li class="nav-item">
+                <a class="nav-link {% if request.endpoint == 'coach_dashboard' %}active{% endif %}" href="{{ url_for('coach_dashboard') }}">
+                  {{ t('nav_coach_dashboard') if t is defined else 'Coach Dashboard' }}
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.endpoint == 'search_players' %}active{% endif %}" href="{{ url_for('search_players') }}">
+                  {{ t('nav_search_players') if t is defined else 'Search Players' }}
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.endpoint == 'shortlist' %}active{% endif %}" href="{{ url_for('shortlist') }}">
+                  {{ t('nav_shortlist') if t is defined else 'Shortlist' }}
+                </a>
+              </li>
+              <li class="nav-item ms-lg-2">
+                <a class="btn btn-sm btn-outline-light-sport" href="{{ url_for('logout') }}">
+                  {{ t('nav_logout') if t is defined else 'Logout' }}
+                </a>
+              </li>
+            {% else %}
+              <li class="nav-item dropdown ms-lg-2">
+                <a class="nav-link dropdown-toggle btn btn-sm btn-sport-green text-white px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  {{ t('nav_login') if t is defined else 'Login' }}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                  <li><a class="dropdown-item" href="{{ url_for('player_login') }}">{{ t('btn_player_login') if t is defined else 'Player Login' }}</a></li>
+                  <li><a class="dropdown-item" href="{{ url_for('coach_login') }}">{{ t('btn_coach_login') if t is defined else 'Coach Login' }}</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown ms-lg-1 mt-2 mt-lg-0">
+                <a class="nav-link dropdown-toggle btn btn-sm btn-outline-light-sport px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  {{ t('nav_register') if t is defined else 'Register' }}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                  <li><a class="dropdown-item" href="{{ url_for('player_register') }}">{{ t('btn_player_register') if t is defined else 'Player Registration' }}</a></li>
+                  <li><a class="dropdown-item" href="{{ url_for('coach_register') }}">{{ t('btn_coach_register') if t is defined else 'Coach Registration' }}</a></li>
+                </ul>
+              </li>
+            {% endif %}
+
+            <!-- Language Switcher -->
+            <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
+              <a class="nav-link dropdown-toggle border border-light border-opacity-25 rounded px-2 py-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language switcher">
+                <i class="bi bi-translate me-1" aria-hidden="true"></i>
+                {% if current_lang == 'kn' %}ಕನ್ನಡ{% elif current_lang == 'hi' %}हिन्दी{% else %}English{% endif %}
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow">
+                <li><a class="dropdown-item {% if current_lang == 'en' %}active{% endif %}" href="{{ url_for('set_language', lang='en') }}">English</a></li>
+                <li><a class="dropdown-item {% if current_lang == 'kn' %}active{% endif %}" href="{{ url_for('set_language', lang='kn') }}">ಕನ್ನಡ (Kannada)</a></li>
+                <li><a class="dropdown-item {% if current_lang == 'hi' %}active{% endif %}" href="{{ url_for('set_language', lang='hi') }}">हिन्दी (Hindi)</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Flash Messages -->
+  <div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          {% set bs_cat = 'danger' if category == 'error' else category %}
+          <div class="alert alert-{{ bs_cat }} alert-dismissible fade show {% if bs_cat != 'danger' %}auto-dismiss{% endif %}" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Page Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Consistent Footer -->
+  <footer class="site-footer mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <h2 class="h5 text-white fw-bold mb-3">Talent scouting platform for rural sports players</h2>
+          <p class="small mb-3">
+            {{ t('footer_desc') if t is defined else 'Empowering hidden sporting talent from villages and rural districts by connecting athletes directly with verified coaches and talent scouts.' }}
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3 class="h6 text-white fw-bold mb-3">{{ t('footer_quick_links') if t is defined else 'Quick Links' }}</h3>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="{{ url_for('index') }}">{{ t('nav_home') if t is defined else 'Home' }}</a></li>
+            <li><a href="{{ url_for('player_register') }}">{{ t('btn_player_register') if t is defined else 'Player Registration' }}</a></li>
+            <li><a href="{{ url_for('coach_register') }}">{{ t('btn_coach_register') if t is defined else 'Coach Registration' }}</a></li>
+            <li><a href="{{ url_for('player_login') }}">{{ t('btn_player_login') if t is defined else 'Player Login' }}</a></li>
+            <li><a href="{{ url_for('coach_login') }}">{{ t('btn_coach_login') if t is defined else 'Coach Login' }}</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h3 class="h6 text-white fw-bold mb-3">{{ t('footer_sports') if t is defined else 'Sports Categories' }}</h3>
+          <p class="small mb-2">Cricket, Football, Volleyball, Kabaddi, Athletics, Badminton</p>
+          <p class="small mb-0">
+            <i class="bi bi-envelope me-1" aria-hidden="true"></i> support@ruralsportsscout.in
+          </p>
+        </div>
+      </div>
+      <hr class="border-light border-opacity-25 my-4">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small">
+        <span>&copy; 2026 Talent scouting platform for rural sports players</span>
+        <span>{{ t('footer_tagline') if t is defined else 'Built for Grassroots Champions' }}</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
